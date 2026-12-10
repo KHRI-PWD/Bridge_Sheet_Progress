@@ -116,7 +116,7 @@ function render(){
  const items=sub?offices.filter(o=>o.d===div&&o.s===sub).map(o=>o.n):Object.keys(div?hierarchy[div]:hierarchy);
  for(const name of items){const group=offices.filter(o=>sub?o.d===div&&o.s===sub&&o.n===name:div?o.d===div&&o.s===name:o.d===name);const v=avg(group);const b=button('',()=>sub?section(group[0]):div?selectOffice(div,name):selectOffice(name));b.className='office';b.innerHTML='<strong>'+name+'<span aria-hidden="true">›</span></strong><b>'+fmt(v)+'</b><span class="meter"><i style="width:'+((v||0)*100)+'%"></i></span><small>'+group.filter(o=>data[o.key]).length+' / '+group.length+' sections reported</small>';$('leaders').append(b)}
  $('rows').replaceChildren();for(const o of offices.filter(o=>(!$('division').value||o.d===$('division').value)&&(!$('sub').value||o.s===$('sub').value)&&norm(o.n).includes(norm($('search').value)))){
- const r=data[o.key],tr=$('rows').insertRow();for(const v of [o.d,o.s,o.n,r?.assets??'—',r?pct(r.a,r.b):'—',r?(r.total?r.complete+' / '+r.total:'Not required'):'—',r?fmt(ratio(r)):'Awaiting workbook'])tr.insertCell().textContent=v;
+ const r=data[o.key],tr=$('rows').insertRow();for(const v of [o.d,o.s,o.n,r?.assets??'—',r?pct(r.a,r.b):'—',r&&r.c>0&&r.e>0?pct(r.c,r.e):'Awaiting entry',r?fmt(ratio(r)):'Awaiting workbook'])tr.insertCell().textContent=v;
  tr.cells[0].replaceChildren(button(o.d,()=>selectOffice(o.d)));tr.cells[1].replaceChildren(button(o.s,()=>selectOffice(o.d,o.s)));tr.cells[2].replaceChildren(button(o.n,()=>section(o)));
  }}
 $('division').onchange=()=>{options($('sub'),Object.keys(hierarchy[$('division').value]||{}),'All subdivisions');render()};$('sub').onchange=render;$('search').oninput=render;
