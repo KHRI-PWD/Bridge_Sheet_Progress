@@ -45,13 +45,19 @@ Alappuzha:{Alappuzha:['Alappuzha','Harippad','Mannar','Thakazhi'],Pathanamthitta
 const offices=Object.entries(hierarchy).flatMap(([d,subs])=>Object.entries(subs).flatMap(([s,names])=>names.map(n=>({d,s,n,key:[d,s,n].join('/')}))));
 const $=id=>document.getElementById(id),norm=v=>String(v??'').trim().toLowerCase(),present=v=>norm(v)!=='';
 const secondary=[18,20,21,23,24,25,27,28,29,30,31,32,33],otherCols=[12,15,19,22,26,34,37,40];
+function isCulvert(row){
+ return /\bculverts?\b/.test(norm(row[4]));
+}
+function otherSelected(value){
+ return /^others?$/.test(norm(value));
+}
 function required(row,detail=false){
- const culvert=/culvert/.test(norm(row[4]));
+ const culvert=!detail&&isCulvert(row);
  return Array.from({length:39},(_,i)=>i+2).filter(i=>{
  if(detail&&!secondary.includes(i)&&![19,22,26,34].includes(i))return false;
- if(culvert&&i>11)return false;
- if(i===11&&!culvert)return false;
- if(otherCols.includes(i))return /other/.test(norm(row[i-1]));
+ if(i===11||i===12)return culvert&&(i===11||otherSelected(row[11]));
+ if(culvert&&i>=13)return false;
+ if(otherCols.includes(i))return otherSelected(row[i-1]);
  if(i===16)return /river/.test(norm(row[14]));
  return true;
  });
@@ -62,7 +68,7 @@ function score(main,forms){
  const assets=main.filter(r=>present(r[1])||present(r[2]));
  for(const r of assets){
  const cols=required(r);if(r.length>42)cols.push(42);a+=cols.filter(i=>present(r[i])).length;b+=cols.length;
- const count=Number(r[17]);if(!Number.isInteger(count)||count<=1||/culvert/.test(norm(r[4])))continue;
+ const count=Number(r[17]);if(!Number.isInteger(count)||count<=1||isCulvert(r))continue;
  total+=count;
  const match=pool.filter(({r:f,used})=>!used&&(present(r[2])&&present(f[2])?norm(r[2])===norm(f[2]):present(r[1])&&norm(r[1])===norm(f[1]))).slice(0,count);
  let done=0;
@@ -120,7 +126,7 @@ function render(){
  tr.cells[0].replaceChildren(button(o.d,()=>selectOffice(o.d)));tr.cells[1].replaceChildren(button(o.s,()=>selectOffice(o.d,o.s)));tr.cells[2].replaceChildren(button(o.n,()=>section(o)));
  }}
 $('division').onchange=()=>{options($('sub'),Object.keys(hierarchy[$('division').value]||{}),'All subdivisions');render()};$('sub').onchange=render;$('search').oninput=render;
-$('rules').onclick=()=>popup('Calculation rules',['Serial numbers, prelisted names and remarks are excluded. Every nonblank applicable entry counts, including 0, NA, N/A and Not applicable.','Culverts use A–L. Other-specification fields apply when Other is selected. River name applies to river bridges.','A bridge declaring N structural forms (N > 1) requires N form rows in the second sheet. Rows match by asset ID or structure name. Form-specific fields are scored separately for each required row.','State and division averages use sections with scored workbooks. Awaiting sections are shown separately.']);
+$('rules').onclick=()=>popup('Calculation rules',['Serial numbers, prelisted names and remarks are excluded. Every nonblank applicable entry counts, including 0, NA, N/A and Not applicable.','Bridges skip culvert fields. Culverts use shared fields and culvert type only. Bridge-only fields and second-sheet forms are excluded for culverts. Each “If Other, Specify” counts only when the preceding selection is Other or Others. River name applies to river bridges.','A bridge declaring N structural forms (N > 1) requires N form rows in the second sheet. Rows match by asset ID or structure name. Form-specific fields are scored separately for each required row.','State and division averages use sections with scored workbooks. Awaiting sections are shown separately.']);
 /* Workbook parsing runs in a separate, opaque origin. */
 const bridgeHeaders=["Slno","Name of Structure","Price Asset ID","Road Name","Type of Structure","Length of Structure (meter)","Start Chainage (meter)","End Chainage (meter)","Width of Structure (meter)","Category of Bridge/culvert","Total Number of Span ( Bridges/Culvert )-integer","If , Culvert , Type of Culvert","If Others specify","Major or Minor Bridge","Classification of Bridge","if Others, Specify","If River Bridge, Name of River","No of STRUTURAL FORMS","Form of the Bridge","if other, Specify","Number of span(for Bridge)","Support Condition","If Other, Specify","Type of Bearing","Arrangement for Pedestrians","Type of Handrail","If Other, Specify","Arrangement for Water Pipeline","Type of Pier","Type of Abutment","Type of Wing Wall","Foundation Type for Abutment","Foundation Type for Pier","Design Live Load","If Other, Specify","Year of construction (YYYY)","Name of Execution Agency/Wing","If Other, Specify","Estimate cost( enter Full figure, eg -1765434 )","Name of Designed Agency","If Other, Specify","Remarks"];
 function headerKey(value){
@@ -154,7 +160,7 @@ function bridgeMapper(header,source,warnings=[]){
   const row=columns.map(i=>i<0?null:raw[i]);
   if(constituency>=0)row.push(raw[constituency]);
   for(const i of missing){
-   if(columns[i]<0&&/other/.test(norm(row[i-1])))throw Error(source+' — place the “If Other, Specify” column beside '+bridgeHeaders[i-1]+'.');
+   if(columns[i]<0&&otherSelected(row[i-1])&&required(row).includes(i))throw Error(source+' — place the “If Other, Specify” column beside '+bridgeHeaders[i-1]+'.');
   }
   return row;
  };
