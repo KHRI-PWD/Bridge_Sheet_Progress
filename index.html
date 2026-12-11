@@ -61,7 +61,7 @@ function score(main,forms){
  let a=0,b=0,c=0,e=0,total=0,complete=0;const pending=[];
  const assets=main.filter(r=>present(r[1])||present(r[2]));
  for(const r of assets){
- const cols=required(r);a+=cols.filter(i=>present(r[i])).length;b+=cols.length;
+ const cols=required(r);if(r.length>42)cols.push(42);a+=cols.filter(i=>present(r[i])).length;b+=cols.length;
  const count=Number(r[17]);if(!Number.isInteger(count)||count<=1||/culvert/.test(norm(r[4])))continue;
  total+=count;
  const match=pool.filter(({r:f,used})=>!used&&(present(r[2])&&present(f[2])?norm(r[2])===norm(f[2]):present(r[1])&&norm(r[1])===norm(f[1]))).slice(0,count);
@@ -72,7 +72,7 @@ function score(main,forms){
  }complete+=done;if(done<count)pending.push(String(r[1]||r[2])+' — '+done+'/'+count+' complete');}
  return {assets:assets.length,a,b,c,e,total,complete,pending};
 }
-const data={"Thiruvananthapuram/Kollam/Kottarakara":{"assets":105,"a":0,"b":3150,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Manjeri/Manjeri":{"assets":111,"a":0,"b":3330,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Idukki/II Painavu":{"assets":99,"a":0,"b":2871,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Aluva":{"assets":60,"a":0,"b":1740,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Ernakulam":{"assets":38,"a":0,"b":1102,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Manjeri/Tirur":{"assets":66,"a":0,"b":1980,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Wayanad/Padinjarethara":{"assets":82,"a":0,"b":2460,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/I Payyannur":{"assets":39,"a":0,"b":1131,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/II Payyannur":{"assets":50,"a":0,"b":1450,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/II Kollam":{"assets":11,"a":0,"b":330,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Thrissur/Chavakad":{"assets":31,"a":0,"b":899,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/I Kollam":{"assets":15,"a":0,"b":450,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Idukki/I Painavu":{"assets":69,"a":0,"b":2001,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Kozhikkodu/Vatakara":{"assets":84,"a":0,"b":2520,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kasaragod/Kanhangad":{"assets":63,"a":0,"b":1827,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Palakkad/Mannarkkad":{"assets":72,"a":0,"b":2160,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Alappuzha":{"assets":63,"a":0,"b":1890,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Kottayam/Changanassery":{"assets":136,"a":0,"b":3944,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Tripunithara":{"assets":27,"a":0,"b":783,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Pathanamthitta/Thiruvalla":{"assets":100,"a":0,"b":2900,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Pathanamthitta/Pathanamthitta":{"assets":99,"a":0,"b":2871,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Thakazhi":{"assets":150,"a":0,"b":4500,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/Kannur":{"assets":41,"a":0,"b":1189,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/Karunagappally":{"assets":18,"a":0,"b":540,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Palakkad/Shornur":{"assets":48,"a":0,"b":1440,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Thiruvananthapuram/I Thiruvananthapuram":{"assets":67,"a":0,"b":2010,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Palakkad/Palakkad":{"assets":108,"a":0,"b":3240,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Thiruvananthapuram/III Thiruvananthapuram":{"assets":70,"a":0,"b":2100,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Thrissur/Chalakudy":{"assets":96,"a":0,"b":2784,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Kozhikkodu/Thiruvambady":{"assets":71,"a":0,"b":2130,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/North Paravur":{"assets":58,"a":0,"b":1682,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Muvattupuzha":{"assets":120,"a":0,"b":3480,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Harippad":{"assets":23,"a":0,"b":690,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Thrissur/Thrissur":{"assets":87,"a":0,"b":2523,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Kozhikkodu/Kozhikkodu":{"assets":50,"a":0,"b":1500,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Kottayam/Kottayam":{"assets":181,"a":0,"b":5249,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kasaragod/Kasaragod":{"assets":50,"a":0,"b":1450,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Mannar":{"assets":58,"a":0,"b":1740,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Thiruvananthapuram/II Thiruvananthapuram":{"assets":69,"a":0,"b":2070,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/Thalassery":{"assets":80,"a":0,"b":2320,"c":0,"e":0,"total":0,"complete":0}};
+const data={"Kannur/Kannur/II Payyannur":{"assets":50,"a":51,"b":1450,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Idukki/II Painavu":{"assets":99,"a":52,"b":2873,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Idukki/I Painavu":{"assets":69,"a":0,"b":2001,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Tripunithara":{"assets":27,"a":0,"b":810,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Thrissur/Thrissur":{"assets":87,"a":7,"b":2610,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Kozhikkodu/Vatakara":{"assets":84,"a":4,"b":2520,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Palakkad/Shornur":{"assets":48,"a":23,"b":1441,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/I Payyannur":{"assets":39,"a":23,"b":1133,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Alappuzha":{"assets":63,"a":100,"b":1891,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/II Kollam":{"assets":11,"a":19,"b":330,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/Kottarakara":{"assets":105,"a":0,"b":3150,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Harippad":{"assets":23,"a":10,"b":690,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/I Kollam":{"assets":15,"a":9,"b":450,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/Thalassery":{"assets":80,"a":0,"b":2320,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Kollam/Karunagappally":{"assets":18,"a":0,"b":540,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Aluva":{"assets":60,"a":0,"b":1800,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/North Paravur":{"assets":58,"a":0,"b":1740,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Kottayam/Changanassery":{"assets":136,"a":0,"b":3944,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Palakkad/Palakkad":{"assets":108,"a":0,"b":3240,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Mannar":{"assets":58,"a":8,"b":1721,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Pathanamthitta/Pathanamthitta":{"assets":99,"a":7,"b":2970,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kannur/Kannur":{"assets":41,"a":21,"b":1190,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Manjeri/Manjeri":{"assets":111,"a":0,"b":3330,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kasaragod/Kanhangad":{"assets":63,"a":0,"b":1827,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Thiruvananthapuram/II Thiruvananthapuram":{"assets":69,"a":0,"b":2070,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Palakkad/Mannarkkad":{"assets":72,"a":0,"b":2160,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Alappuzha/Thakazhi":{"assets":150,"a":96,"b":4482,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Thiruvananthapuram/I Thiruvananthapuram":{"assets":67,"a":24,"b":2010,"c":0,"e":0,"total":0,"complete":0},"Palakkad/Manjeri/Tirur":{"assets":66,"a":0,"b":1980,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Thrissur/Chalakudy":{"assets":96,"a":0,"b":2880,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Ernakulam":{"assets":38,"a":0,"b":1140,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Wayanad/Padinjarethara":{"assets":82,"a":0,"b":2460,"c":0,"e":0,"total":0,"complete":0},"Kannur/Kasaragod/Kasaragod":{"assets":50,"a":0,"b":1450,"c":0,"e":0,"total":0,"complete":0},"Thiruvananthapuram/Thiruvananthapuram/III Thiruvananthapuram":{"assets":70,"a":0,"b":2100,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Thrissur/Chavakad":{"assets":31,"a":165,"b":933,"c":0,"e":0,"total":0,"complete":0},"Kottayam/Kottayam/Kottayam":{"assets":181,"a":163,"b":5233,"c":0,"e":0,"total":0,"complete":0},"Ernakulam/Ernakulam/Muvattupuzha":{"assets":120,"a":0,"b":3600,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Kozhikkodu/Thiruvambady":{"assets":71,"a":0,"b":2130,"c":0,"e":0,"total":0,"complete":0},"Kozhikode/Kozhikkodu/Kozhikkodu":{"assets":50,"a":0,"b":1500,"c":0,"e":0,"total":0,"complete":0},"Alappuzha/Pathanamthitta/Thiruvalla":{"assets":100,"a":0,"b":3000,"c":0,"e":0,"total":0,"complete":0}};
 
 const options=(el,values,all)=>{el.replaceChildren(new Option(all,''),...values.map(v=>new Option(v,v)))};
 options($('division'),Object.keys(hierarchy),'All divisions');options($('sub'),[],'All subdivisions');
@@ -122,6 +122,42 @@ function render(){
 $('division').onchange=()=>{options($('sub'),Object.keys(hierarchy[$('division').value]||{}),'All subdivisions');render()};$('sub').onchange=render;$('search').oninput=render;
 $('rules').onclick=()=>popup('Calculation rules',['Serial numbers, prelisted names and remarks are excluded. Every nonblank applicable entry counts, including 0, NA, N/A and Not applicable.','Culverts use A–L. Other-specification fields apply when Other is selected. River name applies to river bridges.','A bridge declaring N structural forms (N > 1) requires N form rows in the second sheet. Rows match by asset ID or structure name. Form-specific fields are scored separately for each required row.','State and division averages use sections with scored workbooks. Awaiting sections are shown separately.']);
 /* Workbook parsing runs in a separate, opaque origin. */
+const bridgeHeaders=["Slno","Name of Structure","Price Asset ID","Road Name","Type of Structure","Length of Structure (meter)","Start Chainage (meter)","End Chainage (meter)","Width of Structure (meter)","Category of Bridge/culvert","Total Number of Span ( Bridges/Culvert )-integer","If , Culvert , Type of Culvert","If Others specify","Major or Minor Bridge","Classification of Bridge","if Others, Specify","If River Bridge, Name of River","No of STRUTURAL FORMS","Form of the Bridge","if other, Specify","Number of span(for Bridge)","Support Condition","If Other, Specify","Type of Bearing","Arrangement for Pedestrians","Type of Handrail","If Other, Specify","Arrangement for Water Pipeline","Type of Pier","Type of Abutment","Type of Wing Wall","Foundation Type for Abutment","Foundation Type for Pier","Design Live Load","If Other, Specify","Year of construction (YYYY)","Name of Execution Agency/Wing","If Other, Specify","Estimate cost( enter Full figure, eg -1765434 )","Name of Designed Agency","If Other, Specify","Remarks"];
+function headerKey(value){
+ return norm(value).replace(/[^a-z0-9]/g,'').replace(/integer$/,'')
+  .replace('strutural','structural').replace('constituecy','constituency')
+  .replace(/^numberofstructuralforms?$/,'noofstructuralforms')
+  .replace(/^ifothers?specify$/,'ifotherspecify');
+}
+function bridgeMapper(header,source){
+ const labels=header.map(headerKey);
+ const used=new Set();
+ const columns=bridgeHeaders.map((title,i)=>{
+  if(otherCols.includes(i))return -1;
+  const name=headerKey(title);
+  const at=labels.indexOf(name);
+  if(at<0 && i!==0 && i!==41)throw Error(source+' — missing column “'+title+'”.');
+  if(at>=0 && labels.lastIndexOf(name)!==at)throw Error(source+' — duplicate column “'+title+'”.');
+  return at;
+ });
+ // Repeated specification columns belong to their adjacent dropdown.
+ for(const i of otherCols){
+  const next=columns[i-1]+1;
+  if(labels[next]==='ifotherspecify'){columns[i]=next;used.add(next)}
+ }
+ const spare=labels.map((v,i)=>v==='ifotherspecify'&&!used.has(i)?i:-1).filter(i=>i>=0);
+ const missing=otherCols.filter(i=>columns[i]<0);
+ if(missing.length===1&&spare.length===1)columns[missing[0]]=spare[0];
+ const constituency=labels.indexOf('constituency');
+ return raw=>{
+  const row=columns.map(i=>i<0?null:raw[i]);
+  if(constituency>=0)row.push(raw[constituency]);
+  for(const i of missing){
+   if(columns[i]<0&&/other/.test(norm(row[i-1])))throw Error(source+' — place the “If Other, Specify” column beside '+bridgeHeaders[i-1]+'.');
+  }
+  return row;
+ };
+}
 function statewide(tabs){
  const clean=v=>norm(v).replace(/[^a-z0-9]/g,'');
  const officeName=v=>clean(v).replace(/^(pwd)?bridges?(subdivision|division|section)(office)?/,'').replace(/(subdivision|division|section)(office)?$/,'');
@@ -136,13 +172,11 @@ function statewide(tabs){
  const sec=index(/^(?:bridges?)?(?:nameofsection|section(?:office)?(?:name)?|sectiondistrict)$/);
  const sub=index(/^(?:bridges?)?(?:nameofsubdivision|subdivision(?:office)?(?:name)?|subdivisiondistrict)$/);
  const div=index(/^(?:bridges?)?(?:nameofdivision|division(?:office)?(?:name)?|divisiondistrict)$/);
- const keep=header.map((_,i)=>i).filter(i=>![sec,sub,div].includes(i));
- const labels=keep.map(i=>header[i]);
- if(labels[1]!=='nameofstructure'||labels[18]!=='formofthebridge'||!labels[17]?.includes('forms')||!labels[39]?.includes('agency'))throw Error('Unexpected bridge columns on tab “'+tab+'”. Use the bridge template with office columns added.');
+ const mapRow=bridgeMapper(rows[head],tab);
  const second=/morethanoneform|multipleforms?|multiforms?|secondform/.test(clean(tab));
  const tabSection=tab.replace(/more\s*than\s*one\s*form|for\s*single\s*form|single\s*form|multiple\s*forms?/ig,'');
  for(const [offset,raw] of rows.slice(head+1).entries()){
- const row=keep.map(i=>raw[i]);if(!present(row[1])&&!present(row[2])){if(row.slice(3).some(present))throw Error(tab+' row '+(head+offset+2)+' needs a structure name or asset ID.');continue}
+ const row=mapRow(raw);if(!present(row[1])&&!present(row[2])){if(row.slice(3).some(present))throw Error(tab+' row '+(head+offset+2)+' needs a structure name or asset ID.');continue}
  const label=present(raw[sec])?raw[sec]:tabSection;
  const matching=offices.filter(o=>officeName(o.n)===officeName(label)&&(!present(raw[sub])||officeName(raw[sub])===officeName(o.s))&&(!present(raw[div])||officeName(raw[div])===officeName(o.d)));
  const where=tab+' row '+(offset+head+2);
@@ -155,7 +189,16 @@ function statewide(tabs){
  if(!Object.keys(result).length)throw Error('No bridge records found. Check the workbook headers and section names.');return result;
 }
 async function parseBridgeInput(bytes,isZip){
- function readTabs(buf,names){const w=XLSX.read(buf,{type:'array',sheets:names});return (names||w.SheetNames).map(n=>{if(!w.Sheets[n])throw Error('Missing worksheet: '+n);return [n,XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,defval:null,blankrows:false})]})}
+ function readTabs(buf,names){
+  const w=XLSX.read(buf,{type:'array'});
+  const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/forms$/,'form');
+  const tabs=names?names.map(name=>{
+   const matches=w.SheetNames.filter(t=>key(t)===key(name));
+   if(matches.length!==1)throw Error('Expected one worksheet named '+name);
+   return matches[0];
+  }):w.SheetNames;
+  return tabs.map(n=>[n,XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,defval:null,blankrows:false})]);
+ }
  if(!isZip)return {tabs:readTabs(bytes)};
  const archive=await JSZip.loadAsync(bytes),books=[];
  for(const item of Object.values(archive.files)){
@@ -177,12 +220,14 @@ function importBridge(input){
  const canonical=v=>aliases[key(v)]||key(v),report={};
  for(const {path,tabs} of input.books){const office=offices.find(o=>[o.d,o.s,o.n].every((v,i)=>canonical(v)===canonical(path[i])));
  if(!office||report[office.key])throw Error('Unknown or duplicate section: '+path.join(' / '));
- let extraTotal=0,extraFilled=0;
- const [main,forms]=tabs.map(([name,rows],tabIndex)=>{const head=rows.findIndex(r=>norm(r[1])==='name of structure');if(head<0)throw Error(path[2]+': missing structure header');
- const extra=rows[head].findIndex(v=>['constituency','constituecy'].includes(norm(v)));const removeExtra=r=>extra<0?r:r.filter((_,i)=>i!==extra);
- const headers=removeExtra(rows[head]);if(norm(headers[18])!=='form of the bridge'||!norm(headers[39]).includes('agency'))throw Error(path[2]+': unexpected columns on '+name);
- return rows.slice(head+1).map(r=>{if(!tabIndex&&extra>=0&&(present(r[1])||present(r[2]))){extraTotal++;if(present(r[extra]))extraFilled++}return removeExtra(r)})});
- const stats=score(main,forms);stats.a+=extraFilled;stats.b+=extraTotal;report[office.key]=Object.fromEntries(metrics.map(k=>[k,stats[k]]));
+ const [main,forms]=tabs.map(([name,rows])=>{
+  const head=rows.findIndex(row=>row.some(v=>headerKey(v)==='nameofstructure'));
+  if(head<0)throw Error(path[2]+' — missing structure header on '+name);
+  const mapRow=bridgeMapper(rows[head],path[2]+' / '+name);
+  return rows.slice(head+1).map(mapRow);
+ });
+ const stats=score(main,forms);
+ report[office.key]=Object.fromEntries(metrics.map(k=>[k,stats[k]]));
  }return report;
 }
 async function readWorkbook(file){
@@ -197,21 +242,70 @@ $('exportBtn').onclick=()=>{const lines=[['Division','Subdivision','Section','St
 const endpoint='https://api.github.com/repos/KHRI-PWD/Bridge_Sheet_Progress/contents/progress.json';
 const metrics=['assets','a','b','c','e','total','complete'];
 function applyReport(report){for(const o of offices){const r=report[o.key];if(!r)delete data[o.key];if(r&&metrics.every(k=>Number.isSafeInteger(r[k])&&r[k]>=0))data[o.key]=r}render()}
-let generation=0;
-async function refresh(){const version=++generation;try{let report;for(const source of ['https://raw.githubusercontent.com/KHRI-PWD/Bridge_Sheet_Progress/main/progress.json','./progress.json']){try{const response=await fetch(source+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(7000)});if(response.ok){report=await response.json();break}}catch{}}if(!report)throw Error();if(version===generation){applyReport(report);$('reportStatus').textContent='Published report · '+offices.filter(o=>data[o.key]).length+' of '+offices.length+' sections reported'}}catch{if(version===generation)$('reportStatus').textContent='Shared progress could not be refreshed. Showing the last available figures.'}}
-async function publish(report,token){const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};for(let attempt=0;attempt<3;attempt++){
- const res=await fetch(endpoint+'?ref=main',{headers,cache:'no-store'});let sha;
- if(res.ok){const item=await res.json();sha=item.sha}
- else if(res.status!==404)throw Error('GitHub could not read shared progress (HTTP '+res.status+'). Check repository access.');
- const bytes=new TextEncoder().encode(JSON.stringify(report,null,2));const content=btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''));
- const write=await fetch(endpoint,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'Publish statewide bridge progress',branch:'main',content,...(sha?{sha}:{})})});
- if(write.ok)return report;if(write.status===409||write.status===422)continue;throw Error('Publication failed (HTTP '+write.status+'). Check token access and branch permissions.');
- }throw Error('The shared file could not be updated. Please retry.')}
+let generation=0,confirmedAt=0;
+async function refresh(){if(Date.now()-confirmedAt<300000)return;const version=++generation;try{let report;for(const source of ['https://raw.githubusercontent.com/KHRI-PWD/Bridge_Sheet_Progress/main/progress.json','./progress.json']){try{const response=await fetch(source+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(7000)});if(response.ok){report=await response.json();break}}catch{}}if(!report)throw Error();if(version===generation){applyReport(report);$('reportStatus').textContent='Published report · '+offices.filter(o=>data[o.key]).length+' of '+offices.length+' sections reported'}}catch{if(version===generation)$('reportStatus').textContent='Shared progress could not be refreshed. Showing the last available figures.'}}
+function reportMatches(a,b){
+ return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(key=>b[key]&&metrics.every(k=>a[key][k]===b[key][k]));
+}
+async function publish(report,token){
+ const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+ const bytes=new TextEncoder().encode(JSON.stringify(report,null,2));
+ const content=btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''));
+ let originalSha,writeConfirmed=false,lastError;
+ for(let attempt=0;attempt<4;attempt++){
+  if(attempt)await new Promise(resolve=>setTimeout(resolve,900*2**(attempt-1)));
+  try{
+   const response=await fetch(endpoint+'?ref=main',{headers,cache:'no-store',signal:AbortSignal.timeout(20000)});
+   if(!response.ok)throw Object.assign(Error('Reading report failed'),{status:response.status});
+   const item=await response.json();
+   const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
+   if(reportMatches(report,current))return report;
+   if(originalSha&&originalSha!==item.sha)throw Error('Another report was published during this upload. Review the latest figures before resubmitting.');
+   originalSha=item.sha;
+   if(writeConfirmed||attempt===3)continue;
+   const write=await fetch(endpoint,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},signal:AbortSignal.timeout(30000),
+    body:JSON.stringify({message:'Publish statewide bridge progress',branch:'main',content,sha:originalSha})});
+   if(!write.ok)throw Object.assign(Error('Publishing failed'),{status:write.status});
+   writeConfirmed=true;
+   $('publishStatus').textContent='Verifying the saved report…';
+  }catch(err){
+   if(err.status===401)throw Error('GitHub rejected the token. Check its expiry and re-enter it.');
+   if(err.status===403||err.status===404)throw Error('GitHub could not access the report. Check Contents read and write permission for Bridge_Sheet_Progress.');
+   if(err.status===422)throw Error('GitHub rejected the update. Check the main branch rules.');
+   if(!err.status&&!(err instanceof TypeError)&&err.name!=='TimeoutError')throw err;
+   lastError=err;
+   $('publishStatus').textContent='Checking GitHub again after a temporary interruption…';
+  }
+ }
+ throw Error('Unable to verify publication. Check the shared report before retrying.'+(lastError?.status?' HTTP '+lastError.status:''));
+}
 $('sideUpload').onclick=()=>{$('publishOpen').click();$('upload').click()};
 $('replaceWorkbook').onclick=()=>$('publishOpen').click();
 $('publishOpen').onclick=()=>$('publisher').showModal();
 $('cancelPublish').onclick=()=>$('publisher').close();$('publisher').onclose=()=>{$('credential').value=''};
-$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=importBridge(await readWorkbook(file));$('publishStatus').textContent='Publishing statistics…';const report=await publish(stats,token);generation++;applyReport(report);$('reportStatus').textContent='Published report · '+Object.keys(report).length+' of '+offices.length+' sections reported';$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent='Published statewide statistics for '+Object.keys(report).length+' of '+offices.length+' sections.'}catch(err){$('publishStatus').textContent=err.message}finally{$('submitPublish').disabled=false}};
+let selectedFile,selectedReport;
+function prepareReport(file){
+ if(file!==selectedFile){
+  selectedFile=file;
+  selectedReport=readWorkbook(file).then(importBridge).catch(error=>{
+   if(selectedFile===file)selectedFile=null;
+   throw error;
+  });
+ }
+ return selectedReport;
+}
+$('upload').onchange=async function(){
+ const file=this.files[0];
+ if(!file)return;
+ $('publishStatus').textContent='Checking workbooks…';
+ try{
+  const stats=await prepareReport(file);
+  if(this.files[0]!==file||$('submitPublish').disabled)return;
+  const values=Object.values(stats);
+  $('publishStatus').textContent=values.length+' of '+offices.length+' sections · '+values.reduce((n,r)=>n+r.assets,0)+' structures · '+values.filter(r=>r.a+r.c>0).length+' started';
+ }catch(err){if(this.files[0]===file)$('publishStatus').textContent=err.message}
+};
+$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const report=await publish(stats,token);generation++;confirmedAt=Date.now();applyReport(report);$('reportStatus').textContent='Published report · '+Object.keys(report).length+' of '+offices.length+' sections reported';$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent='Published statewide statistics for '+Object.keys(report).length+' of '+offices.length+' sections.'}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
 $('comparisonUpload').onchange=async function(){const f=this.files[0];this.value='';if(!f)return;try{previousReport=importBridge(await readWorkbook(f));comparisonLabel=f.name;render()}catch(e){$('msg').textContent=e.message}};
 $('downloadMovement').onclick=()=>{const url=URL.createObjectURL(new Blob([comparisonCsv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='bridge-division-comparison.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);</script></body></html>
