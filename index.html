@@ -39,7 +39,7 @@ aside a,aside button,.sidebar-actions .primary,.sidebar-actions .secondary,.seco
 .scroll th{font-size:.9375rem;color:#354e59;white-space:normal}.scroll td,.scroll th{padding:.8rem 1rem}
 @media(max-width:700px){.movement-row{grid-template-columns:minmax(0,1fr) auto auto;gap:.4rem .8rem}.movement-row>span{grid-row:2;grid-column:1/-1}.movement-row strong{grid-column:1}.movement-row b,.movement-row small{grid-row:1}.movement-row b{grid-column:2}.movement-row small{grid-column:3}.upload-strip{flex-wrap:wrap}.filters label{max-width:100%}.sidebar-actions .primary,.sidebar-actions .secondary{font-size:.9375rem}.scroll td,.scroll th{padding:.7rem .8rem}}
 </style></head><body>
-<aside><div class="brand"><img class="institute-emblem" src="https://khri-pwd.github.io/ROAD-DIGITIZATION-GOOGLE-SHEET-PROGRESS/khri.jpg" alt=""><span class="sidebar-institute">Kerala Highway<br>Research Institute</span><span class="department">PWD · Government of Kerala</span></div><div class="side-label">DASHBOARD</div><a class="active" href="#">▦ &nbsp; Progress monitor</a><button id="rules">ⓘ &nbsp; Calculation rules</button><div class="sidebar-actions"><button id="publishOpen" class="primary">Publish for everyone</button><button id="exportBtn" class="secondary">Export report</button><button id="sideUpload" class="primary">＋ Upload ZIP</button></div></aside><main><header class="institutional-header"><div><div class="institution-title">Kerala Highway Research Institute</div><div class="institution-kicker">PUBLIC WORKS DEPARTMENT · GOVERNMENT OF KERALA</div><h1>Bridge Digitisation – Google Sheets Progress</h1><p class="sub">Division, subdivision and section progress</p></div></header><section class="upload-strip"><div class="file-icon">ZIP</div><div class="file-info"><strong>Bridge data sheet</strong><span>Division and subdivision folders · Section workbooks</span></div><button class="secondary" id="replaceWorkbook">Upload ZIP</button></section><div class="notice" id="reportStatus" role="status">Loading shared report…</div><p id="msg" role="status"></p><section class="stats" id="stats"></section><div class="section-title"><div class="eyebrow">DIVISION PERFORMANCE</div><h2>Top three divisions</h2><p>Ranked by average completion across sections with a scored workbook.</p></div><div id="podium" class="bridge-podium"></div><section class="panel bridge-panel"><div class="eyebrow">PRIORITY FOR FOLLOW-UP</div><h2>Divisions below the state average</h2><p id="benchmark"></p><div id="follow" class="bridge-follow"></div></section><div class="bridge-insights"><section class="panel bridge-panel"><div class="eyebrow">PERFORMANCE AT A GLANCE</div><h2>Division progress &amp; movement</h2><p id="baseline"></p><label class="secondary" for="comparisonUpload">Upload previous ZIP</label> <input id="comparisonUpload" type="file" accept=".zip,.xlsx" hidden><button id="downloadMovement" class="secondary">Export comparison</button><div id="movement"></div></section><section class="panel bridge-panel"><div class="eyebrow">COLLECTION COVERAGE</div><h2>Section status</h2><div class="bridge-ring" id="coverage"><strong>40<small>sections</small></strong></div><div id="legend"></div></section></div><div class="section-title"><div class="eyebrow">OFFICE HIERARCHY</div><nav aria-label="Office navigation" id="crumb"></nav><h2 id="level">Divisions</h2></div><section id="leaders" class="leader-grid"></section><section class="panel"><div class="eyebrow">SECTION REGISTER</div><h2>Section progress</h2><div class="filters"><label>Division<select id="division"></select></label><label>Subdivision<select id="sub"></select></label><label>Section<input type="search" id="search" placeholder="Search sections"></label></div><div class="scroll"><table><thead><tr><th>Division</th><th>Subdivision</th><th>Section</th><th>Structures</th><th>First sheet</th><th>Second-sheet forms</th><th>Overall</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><dialog id="publisher"><form id="publishForm"><h2>Publish statewide progress</h2><p>Choose the complete Bridge ZIP export. Section offices are identified from the folders and workbook filenames. The workbook replaces the shared statewide statistics. Sections without records appear as awaiting data.</p><label>Bridge export (.zip or .xlsx)<input id="upload" type="file" accept=".zip,.xlsx" required></label><label>GitHub publishing token<input type="password" id="credential" required autocomplete="off"></label><small><a href="https://github.com/settings/personal-access-tokens/new?name=KHRI+Bridge+Progress&amp;target_name=KHRI-PWD&amp;expires_in=30&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a publishing token on GitHub ↗</a>. Select only Bridge_Sheet_Progress with Contents read and write access. It is used only for this publication.</small><div id="columnWarnings" style="max-height:8rem;overflow:auto;color:#85450d" role="status"></div><p id="publishStatus" role="status"></p><button type="button" id="cancelPublish">Close</button> <button id="submitPublish" class="primary">Upload and publish</button></form></dialog><dialog id="detail"><button onclick="this.parentElement.close()">Close</button><div id="bodyText"></div></dialog><script>const hierarchy={
+<aside><div class="brand"><img class="institute-emblem" src="https://khri-pwd.github.io/ROAD-DIGITIZATION-GOOGLE-SHEET-PROGRESS/khri.jpg" alt=""><span class="sidebar-institute">Kerala Highway<br>Research Institute</span><span class="department">PWD · Government of Kerala</span></div><div class="side-label">DASHBOARD</div><a class="active" href="#">▦ &nbsp; Progress monitor</a><button id="rules">ⓘ &nbsp; Calculation rules</button><div class="sidebar-actions"><button id="publishOpen" class="primary">Publish for everyone</button><button id="exportBtn" class="secondary">Export report</button><button id="sideUpload" class="primary">＋ Upload ZIP</button></div></aside><main><header class="institutional-header"><div><div class="institution-title">Kerala Highway Research Institute</div><div class="institution-kicker">PUBLIC WORKS DEPARTMENT · GOVERNMENT OF KERALA</div><h1>Bridge Digitisation – Google Sheets Progress</h1><p class="sub">Division, subdivision and section progress</p></div></header><section class="upload-strip"><div class="file-icon">ZIP</div><div class="file-info"><strong>Bridge data sheet</strong><span>Division and subdivision folders · Section workbooks</span></div><button class="secondary" id="replaceWorkbook">Upload ZIP</button></section><div class="notice" id="reportStatus" role="status">Loading shared report…</div><p id="lastPublished" style="font-weight:600;color:#15594f" aria-live="polite"></p><p id="msg" role="status"></p><section class="stats" id="stats"></section><div class="section-title"><div class="eyebrow">DIVISION PERFORMANCE</div><h2>Top three divisions</h2><p>Ranked by average completion across sections with a scored workbook.</p></div><div id="podium" class="bridge-podium"></div><section class="panel bridge-panel"><div class="eyebrow">PRIORITY FOR FOLLOW-UP</div><h2>Divisions below the state average</h2><p id="benchmark"></p><div id="follow" class="bridge-follow"></div></section><div class="bridge-insights"><section class="panel bridge-panel"><div class="eyebrow">PERFORMANCE AT A GLANCE</div><h2>Division progress &amp; movement</h2><p id="baseline"></p><label class="secondary" for="comparisonUpload">Upload previous ZIP</label> <input id="comparisonUpload" type="file" accept=".zip,.xlsx" hidden><button id="downloadMovement" class="secondary">Export comparison</button><div id="movement"></div></section><section class="panel bridge-panel"><div class="eyebrow">COLLECTION COVERAGE</div><h2>Section status</h2><div class="bridge-ring" id="coverage"><strong>40<small>sections</small></strong></div><div id="legend"></div></section></div><div class="section-title"><div class="eyebrow">OFFICE HIERARCHY</div><nav aria-label="Office navigation" id="crumb"></nav><h2 id="level">Divisions</h2></div><section id="leaders" class="leader-grid"></section><section class="panel"><div class="eyebrow">SECTION REGISTER</div><h2>Section progress</h2><div class="filters"><label>Division<select id="division"></select></label><label>Subdivision<select id="sub"></select></label><label>Section<input type="search" id="search" placeholder="Search sections"></label></div><div class="scroll"><table><thead><tr><th>Division</th><th>Subdivision</th><th>Section</th><th>Structures</th><th>First sheet</th><th>Second-sheet forms</th><th>Overall</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><dialog id="publisher"><form id="publishForm"><h2>Publish statewide progress</h2><p>Choose the complete Bridge ZIP export. Section offices are identified from the folders and workbook filenames. The workbook replaces the shared statewide statistics. Sections without records appear as awaiting data.</p><label>Bridge export (.zip or .xlsx)<input id="upload" type="file" accept=".zip,.xlsx" required></label><label>GitHub publishing token<input type="password" id="credential" required autocomplete="off"></label><small><a href="https://github.com/settings/personal-access-tokens/new?name=KHRI+Bridge+Progress&amp;target_name=KHRI-PWD&amp;expires_in=30&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a publishing token on GitHub ↗</a>. Select only Bridge_Sheet_Progress with Contents read and write access. It is used only for this publication.</small><div id="columnWarnings" style="max-height:8rem;overflow:auto;color:#85450d" role="status"></div><p id="publishStatus" role="status"></p><button type="button" id="cancelPublish">Close</button> <button id="submitPublish" class="primary">Upload and publish</button></form></dialog><dialog id="detail"><button onclick="this.parentElement.close()">Close</button><div id="bodyText"></div></dialog><script>const hierarchy={
 Thiruvananthapuram:{Kollam:['I Kollam','II Kollam','Karunagappally','Kottarakara'],Thiruvananthapuram:['I Thiruvananthapuram','II Thiruvananthapuram','III Thiruvananthapuram']},
 Alappuzha:{Alappuzha:['Alappuzha','Harippad','Mannar','Thakazhi'],Pathanamthitta:['Pathanamthitta','Thiruvalla']},Kottayam:{Kottayam:['Changanassery','Kottayam'],Idukki:['I Painavu','II Painavu']},Ernakulam:{Ernakulam:['Aluva','Ernakulam','Muvattupuzha','North Paravur','Tripunithara'],Thrissur:['Chalakudy','Chavakad','Thrissur']},Palakkad:{Manjeri:['Manjeri','Tirur'],Palakkad:['Mannarkkad','Palakkad','Shornur']},Kozhikode:{Wayanad:['Padinjarethara'],Kozhikkodu:['Kozhikkodu','Thiruvambady','Vatakara']},Kannur:{Kannur:['I Payyannur','II Payyannur','Kannur','Thalassery'],Kasaragod:['Kanhangad','Kasaragod']}};
 const offices=Object.entries(hierarchy).flatMap(([d,subs])=>Object.entries(subs).flatMap(([s,names])=>names.map(n=>({d,s,n,key:[d,s,n].join('/')}))));
@@ -256,10 +256,36 @@ function validReport(report){
  const keys=Object.keys(report);
  return keys.length>0&&keys.every(key=>offices.some(o=>o.key===key)&&metrics.every(k=>Number.isSafeInteger(report[key]?.[k])&&report[key][k]>=0));
 }
-function displayVerified(report){
+const historyEndpoint=endpoint.replace('/contents/progress.json','/commits?path=progress.json&sha=main&per_page=1');
+const stampKey='bridge-publication-time-v1';
+function showTime(date){
+ const label=date?new Date(date).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})+' IST':'Time unavailable';
+ $('lastPublished').textContent='Last published · '+label;
+}
+function rememberTime(sha,date){
+ showTime(date);
+ try{localStorage.setItem(stampKey,JSON.stringify({sha,date}))}catch{}
+}
+async function displayVerified(report,sha,version){
  applyReport(report);
  try{localStorage.setItem(savedReportKey,JSON.stringify(report))}catch{}
  $('reportStatus').textContent='Published report · '+Object.keys(report).length+' of '+offices.length+' sections reported';
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(stampKey))}catch{}
+ if(saved?.sha===sha)showTime(saved.date);
+ else $('lastPublished').textContent='Checking publication time…';
+ try{
+  const options={cache:'no-store',signal:AbortSignal.timeout(12000)};
+  const result=await fetch(historyEndpoint+'&t='+Date.now(),options);
+  if(!result.ok)throw Error();
+  const [latest]=await result.json();
+  if(version!==generation)return;
+  const date=latest.commit.committer.date;
+  if(saved?.sha===sha&&saved.date===date)return;
+  const snapshot=await fetch(endpoint+'?ref='+latest.sha,options);
+  if(!snapshot.ok||(await snapshot.json()).sha!==sha)throw Error();
+  if(version===generation)rememberTime(sha,date);
+ }catch{if(version===generation&&saved?.sha!==sha)showTime(null)}
 }
 async function refresh(){
  const version=++generation;
@@ -269,7 +295,7 @@ async function refresh(){
   const item=await response.json();
   const report=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
   if(!validReport(report))throw Error('Invalid report');
-  if(version===generation)displayVerified(report);
+  if(version===generation)await displayVerified(report,item.sha,version);
  }catch{
   if(version!==generation)return;
   if(!Object.keys(data).length){
@@ -302,7 +328,7 @@ async function publish(report,token){
  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
  const bytes=new TextEncoder().encode(JSON.stringify(report,null,2));
  const content=btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''));
- let originalSha,writeConfirmed=false,lastError;
+ let originalSha,writeConfirmed=false,lastError,changes=0;
  for(let attempt=0;attempt<4;attempt++){
   if(attempt)await new Promise(resolve=>setTimeout(resolve,900*2**(attempt-1)));
   try{
@@ -310,7 +336,8 @@ async function publish(report,token){
    if(!response.ok)throw Object.assign(Error('Reading report failed'),{status:response.status});
    const item=await response.json();
    const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
-   if(reportMatches(report,current))return report;
+   if(reportMatches(report,current))return {report,sha:item.sha,changes};
+   changes=offices.filter(({key})=>metrics.some(k=>current[key]?.[k]!==report[key]?.[k])).length;
    if(originalSha&&originalSha!==item.sha)throw Error('Another report was published during this upload. Review the latest figures before resubmitting.');
    originalSha=item.sha;
    if(writeConfirmed||attempt===3)continue;
@@ -318,6 +345,10 @@ async function publish(report,token){
     body:JSON.stringify({message:'Publish statewide bridge progress',branch:'main',content,sha:originalSha})});
    if(!write.ok)throw Object.assign(Error('Publishing failed'),{status:write.status});
    writeConfirmed=true;
+   const receipt=await write.json().catch(()=>null);
+   if(receipt?.content?.sha&&receipt?.commit?.committer?.date){
+    try{localStorage.setItem(stampKey,JSON.stringify({sha:receipt.content.sha,date:receipt.commit.committer.date}))}catch{}
+   }
    $('publishStatus').textContent='Verifying the saved report…';
   }catch(err){
    if(err.status===401)throw Error('GitHub rejected the token. Check its expiry and re-enter it.');
@@ -361,10 +392,10 @@ $('upload').onchange=async function(){
   $('publishStatus').textContent=values.length+' of '+offices.length+' sections · '+values.reduce((n,r)=>n+r.assets,0)+' structures · '+values.filter(r=>r.a+r.c>0).length+' started';
  }catch(err){if(this.files[0]===file)$('publishStatus').textContent=err.message}
 };
-$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const report=await publish(stats,token);generation++;displayVerified(report);$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent='Published statewide statistics for '+Object.keys(report).length+' of '+offices.length+' sections. '+$('columnWarnings').textContent;$('columnWarnings').textContent=''}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
+$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const {report,sha,changes}=await publish(stats,token);displayVerified(report,sha,++generation);$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent=(changes?'Publication verified · '+changes+' section'+(changes===1?'':'s')+' updated. ':'The uploaded statistics match the published report. The publication time stays the same. ')+$('columnWarnings').textContent;$('columnWarnings').textContent=''}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
 $('comparisonUpload').onchange=async function(){const f=this.files[0];this.value='';if(!f)return;try{previousReport=importBridge(await readWorkbook(f));comparisonLabel=f.name;render()}catch(e){$('msg').textContent=e.message}};
 $('downloadMovement').onclick=()=>{const url=URL.createObjectURL(new Blob([comparisonCsv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='bridge-division-comparison.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 refresh();
 window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
 window.addEventListener('online',refresh);
-setInterval(()=>{if(!document.hidden)refresh()},180000);</script></body></html>
+setInterval(()=>{if(!document.hidden)refresh()},300000);</script></body></html>
