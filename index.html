@@ -294,7 +294,8 @@ async function refresh(){
   if(!response.ok)throw Error('Report unavailable');
   const item=await response.json();
   const report=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
-  if(!validReport(report))throw Error('Invalid report');
+  delete report._publicationId;
+   if(!validReport(report))throw Error('Invalid report');
   if(version===generation)await displayVerified(report,item.sha,version);
  }catch{
   if(version!==generation)return;
@@ -312,6 +313,7 @@ async function refresh(){
    const response=await fetch('./progress.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
    if(!response.ok)throw Error();
    const report=await response.json();
+   delete report._publicationId;
    if(!validReport(report))throw Error();
    if(version!==generation)return;
    applyReport(report);
@@ -326,7 +328,9 @@ function reportMatches(a,b){
 }
 async function publish(report,token){
  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
- const bytes=new TextEncoder().encode(JSON.stringify(report,null,2));
+ // One ID per submission lets retries verify the same publication even when counts match.
+ const publicationId=crypto.randomUUID();
+ const bytes=new TextEncoder().encode(JSON.stringify({...report,_publicationId:publicationId},null,2));
  const content=btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''));
  let originalSha,writeConfirmed=false,lastError,changes=0;
  for(let attempt=0;attempt<4;attempt++){
@@ -336,7 +340,9 @@ async function publish(report,token){
    if(!response.ok)throw Object.assign(Error('Reading report failed'),{status:response.status});
    const item=await response.json();
    const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
-   if(reportMatches(report,current))return {report,sha:item.sha,changes};
+   const savedId=current._publicationId;
+   delete current._publicationId;
+   if(savedId===publicationId&&reportMatches(report,current))return {report,sha:item.sha,changes};
    changes=offices.filter(({key})=>metrics.some(k=>current[key]?.[k]!==report[key]?.[k])).length;
    if(originalSha&&originalSha!==item.sha)throw Error('Another report was published during this upload. Review the latest figures before resubmitting.');
    originalSha=item.sha;
@@ -392,7 +398,7 @@ $('upload').onchange=async function(){
   $('publishStatus').textContent=values.length+' of '+offices.length+' sections · '+values.reduce((n,r)=>n+r.assets,0)+' structures · '+values.filter(r=>r.a+r.c>0).length+' started';
  }catch(err){if(this.files[0]===file)$('publishStatus').textContent=err.message}
 };
-$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const {report,sha,changes}=await publish(stats,token);displayVerified(report,sha,++generation);$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent=(changes?'Publication verified · '+changes+' section'+(changes===1?'':'s')+' updated. ':'The uploaded statistics match the published report. The publication time stays the same. ')+$('columnWarnings').textContent;$('columnWarnings').textContent=''}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
+$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const {report,sha,changes}=await publish(stats,token);displayVerified(report,sha,++generation);$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent=(changes?'Publication verified · '+changes+' section'+(changes===1?'':'s')+' updated. ':'Publication verified · Statistics unchanged. Publication time updated. ')+$('columnWarnings').textContent;$('columnWarnings').textContent=''}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
 $('comparisonUpload').onchange=async function(){const f=this.files[0];this.value='';if(!f)return;try{previousReport=importBridge(await readWorkbook(f));comparisonLabel=f.name;render()}catch(e){$('msg').textContent=e.message}};
 $('downloadMovement').onclick=()=>{const url=URL.createObjectURL(new Blob([comparisonCsv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='bridge-division-comparison.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 refresh();
