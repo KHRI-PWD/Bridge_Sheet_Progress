@@ -97,9 +97,9 @@ function performance(mean,selectOffice){
  rated.slice(0,3).forEach((d,i)=>add('podium',d,'<small>RANK '+(i+1)+' '+['🥇','🥈','🥉'][i]+'</small><strong>'+d.name+'</strong><b>'+fmt(d.v)+'</b><span class="meter"><i style="width:'+100*d.v+'%"></i></span><small>'+d.os.filter(o=>data[o.key]).length+' / '+d.os.length+' sections reported</small>'));
  if(!rated.length)$('podium').textContent='Awaiting scored workbooks.';
  $('benchmark').textContent='State average · '+fmt(mean);const below=rated.filter(d=>d.v<mean).reverse();for(const d of below)add('follow',d,d.name+' · <strong>'+fmt(d.v)+'</strong>');if(!below.length)$('follow').textContent='No scored division is below the state average.';
- $('baseline').textContent=previousReport?'Current (teal) and previous (grey). Change compares matching sections. '+comparisonLabel:'Upload a previous statewide ZIP or workbook to compare reporting periods.';
+ $('baseline').textContent=previousReport?'Current (teal) and previous (grey). Change in percentage points (pp) compares matching sections. '+comparisonLabel:(comparisonLabel||'Loading comparison…');
  comparisonCsv=[['Division','Current (%)','Previous (%)','Change (pp)']];
- for(const d of divisions){const old=d.os.map(o=>ratio(previousReport?.[o.key])).filter(v=>v!==null);const pv=old.length?old.reduce((a,b)=>a+b,0)/old.length:null;const both=d.os.filter(o=>ratio(data[o.key])!==null&&ratio(previousReport?.[o.key])!==null);const change=both.length?100*both.reduce((s,o)=>s+ratio(data[o.key])-ratio(previousReport[o.key]),0)/both.length:null;const delta=change===null?'—':(change>0?'+':'')+change.toFixed(1)+' pp';comparisonCsv.push([d.name,fmt(d.v),fmt(pv),delta]);add('movement',d,'<strong>'+d.name+'</strong><span><i style="background:#c7d1d6;width:'+100*(pv||0)+'%"></i><i style="background:#238d83;width:'+100*(d.v||0)+'%"></i></span><b>'+fmt(d.v)+'</b><small>'+delta+'</small>','movement-row')}
+ for(const d of divisions){const old=d.os.map(o=>ratio(previousReport?.[o.key])).filter(v=>v!==null);const pv=old.length?old.reduce((a,b)=>a+b,0)/old.length:null;const both=d.os.filter(o=>ratio(data[o.key])!==null&&ratio(previousReport?.[o.key])!==null);const change=both.length?100*both.reduce((s,o)=>s+ratio(data[o.key])-ratio(previousReport[o.key]),0)/both.length:null;const delta=change===null?'—':Math.abs(change)<1e-10?'0.0 pp':(change>0?'+':'−')+(Math.abs(change)<0.05?'<0.05':Math.abs(change).toFixed(1))+' pp';comparisonCsv.push([d.name,fmt(d.v),fmt(pv),delta]);add('movement',d,'<strong>'+d.name+'</strong><span><i style="background:#c7d1d6;width:'+100*(pv||0)+'%"></i><i style="background:#238d83;width:'+100*(d.v||0)+'%"></i></span><b>'+fmt(d.v)+'</b><small>'+delta+'</small>','movement-row')}
  const full=offices.filter(o=>ratio(data[o.key])===1).length,started=offices.filter(o=>(ratio(data[o.key])??0)>0).length,n=offices.length;
  const wait=n-started,work=started-full;const a=100*wait/n,b=100*(wait+work)/n;
  $('coverage').style.background='conic-gradient(#dfa544 0 '+a+'%,#258c83 '+a+'% '+b+'%,#586ed8 '+b+'% 100%)';$('coverage').querySelector('strong').innerHTML=n+'<small>sections</small>';
@@ -256,7 +256,7 @@ function validReport(report){
  const keys=Object.keys(report);
  return keys.length>0&&keys.every(key=>offices.some(o=>o.key===key)&&metrics.every(k=>Number.isSafeInteger(report[key]?.[k])&&report[key][k]>=0));
 }
-const historyEndpoint=endpoint.replace('/contents/progress.json','/commits?path=progress.json&sha=main&per_page=1');
+const historyEndpoint=endpoint.replace('/contents/progress.json','/commits?path=progress.json&sha=main&per_page=2');
 const stampKey='bridge-publication-time-v1';
 function showTime(date){
  const label=date?new Date(date).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})+' IST':'Time unavailable';
@@ -266,7 +266,25 @@ function rememberTime(sha,date){
  showTime(date);
  try{localStorage.setItem(stampKey,JSON.stringify({sha,date}))}catch{}
 }
-async function displayVerified(report,sha,version){
+const comparisonKey='bridge-previous-v1';
+let manualComparison=false;
+function usePrevious(sha,rows,label){
+ if(manualComparison||!validReport(rows))return;
+ previousReport=rows;
+ comparisonLabel=label;
+ try{localStorage.setItem(comparisonKey,JSON.stringify({sha,rows,label}))}catch{}
+}
+async function displayVerified(report,sha,version,prior){
+ if(prior)manualComparison=false;
+ if(!manualComparison){
+  previousReport=null;
+  comparisonLabel='Checking the previous publication…';
+  if(prior)usePrevious(sha,prior,'Previous upload');
+  else try{
+   const cached=JSON.parse(localStorage.getItem(comparisonKey));
+   if(cached?.sha===sha)usePrevious(sha,cached.rows,cached.label);
+  }catch{}
+ }
  applyReport(report);
  try{localStorage.setItem(savedReportKey,JSON.stringify(report))}catch{}
  $('reportStatus').textContent='Published report · '+Object.keys(report).length+' of '+offices.length+' sections reported';
@@ -278,14 +296,38 @@ async function displayVerified(report,sha,version){
   const options={cache:'no-store',signal:AbortSignal.timeout(12000)};
   const result=await fetch(historyEndpoint+'&t='+Date.now(),options);
   if(!result.ok)throw Error();
-  const [latest]=await result.json();
+  const [latest,previous]=await result.json();
   if(version!==generation)return;
   const date=latest.commit.committer.date;
-  if(saved?.sha===sha&&saved.date===date)return;
+  if(saved?.sha===sha&&saved.date===date&&previousReport)return;
   const snapshot=await fetch(endpoint+'?ref='+latest.sha,options);
   if(!snapshot.ok||(await snapshot.json()).sha!==sha)throw Error();
-  if(version===generation)rememberTime(sha,date);
- }catch{if(version===generation&&saved?.sha!==sha)showTime(null)}
+  if(version!==generation)return;
+  rememberTime(sha,date);
+  if(!previous){
+   comparisonLabel='No earlier publication available.';
+   render();
+   return;
+  }
+  if(manualComparison)return;
+  const response=await fetch(endpoint+'?ref='+previous.sha,options);
+  if(!response.ok)throw Error();
+  const item=await response.json();
+  const rows=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
+  delete rows._publicationId;
+  if(!validReport(rows))throw Error();
+  if(version!==generation||manualComparison)return;
+  const time=new Date(previous.commit.committer.date).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+  usePrevious(sha,rows,'Previous upload · '+time+' IST');
+  render();
+ }catch{
+  if(version!==generation)return;
+  if($('lastPublished').textContent.startsWith('Checking'))showTime(null);
+  if(!previousReport){
+   comparisonLabel='Previous upload unavailable. Retry or select a previous ZIP.';
+   render();
+  }
+ }
 }
 async function refresh(){
  const version=++generation;
@@ -332,7 +374,7 @@ async function publish(report,token){
  const publicationId=crypto.randomUUID();
  const bytes=new TextEncoder().encode(JSON.stringify({...report,_publicationId:publicationId},null,2));
  const content=btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''));
- let originalSha,writeConfirmed=false,lastError,changes=0;
+ let prior,originalSha,writeConfirmed=false,lastError,changes=0;
  for(let attempt=0;attempt<4;attempt++){
   if(attempt)await new Promise(resolve=>setTimeout(resolve,900*2**(attempt-1)));
   try{
@@ -342,9 +384,10 @@ async function publish(report,token){
    const current=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0))));
    const savedId=current._publicationId;
    delete current._publicationId;
-   if(savedId===publicationId&&reportMatches(report,current))return {report,sha:item.sha,changes};
+   if(savedId===publicationId&&reportMatches(report,current))return {report,sha:item.sha,changes,prior};
    changes=offices.filter(({key})=>metrics.some(k=>current[key]?.[k]!==report[key]?.[k])).length;
    if(originalSha&&originalSha!==item.sha)throw Error('Another report was published during this upload. Review the latest figures before resubmitting.');
+   prior=current;
    originalSha=item.sha;
    if(writeConfirmed||attempt===3)continue;
    const write=await fetch(endpoint,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},signal:AbortSignal.timeout(30000),
@@ -398,8 +441,8 @@ $('upload').onchange=async function(){
   $('publishStatus').textContent=values.length+' of '+offices.length+' sections · '+values.reduce((n,r)=>n+r.assets,0)+' structures · '+values.filter(r=>r.a+r.c>0).length+' started';
  }catch(err){if(this.files[0]===file)$('publishStatus').textContent=err.message}
 };
-$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const {report,sha,changes}=await publish(stats,token);displayVerified(report,sha,++generation);$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent=(changes?'Publication verified · '+changes+' section'+(changes===1?'':'s')+' updated. ':'Publication verified · Statistics unchanged. Publication time updated. ')+$('columnWarnings').textContent;$('columnWarnings').textContent=''}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
-$('comparisonUpload').onchange=async function(){const f=this.files[0];this.value='';if(!f)return;try{previousReport=importBridge(await readWorkbook(f));comparisonLabel=f.name;render()}catch(e){$('msg').textContent=e.message}};
+$('publishForm').onsubmit=async e=>{e.preventDefault();const file=$('upload').files[0],token=$('credential').value.trim();$('credential').value='';$('submitPublish').disabled=true;$('upload').disabled=true;$('publishStatus').textContent='Reading workbook…';try{const stats=await prepareReport(file);$('publishStatus').textContent='Publishing statistics…';const {report,sha,changes,prior}=await publish(stats,token);displayVerified(report,sha,++generation,prior);$('publisher').close();$('publishForm').reset();$('publishStatus').textContent='';$('msg').textContent=(changes?'Publication verified · '+changes+' section'+(changes===1?'':'s')+' updated. ':'Publication verified · Statistics unchanged. Publication time updated. ')+$('columnWarnings').textContent;$('columnWarnings').textContent=''}catch(err){$('publishStatus').textContent=err.message}finally{$('upload').disabled=false;$('submitPublish').disabled=false}};
+$('comparisonUpload').onchange=async function(){const f=this.files[0];this.value='';if(!f)return;try{previousReport=importBridge(await readWorkbook(f));manualComparison=true;comparisonLabel=f.name;render()}catch(e){$('msg').textContent=e.message}};
 $('downloadMovement').onclick=()=>{const url=URL.createObjectURL(new Blob([comparisonCsv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='bridge-division-comparison.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 refresh();
 window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
