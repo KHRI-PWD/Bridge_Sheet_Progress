@@ -1,44 +1,35 @@
 {
-  "Palakkad/Palakkad/Mannarkkad": {
-    "assets": 74,
-    "a": 2233,
-    "b": 2316,
+  "Kozhikode/Kozhikkodu/Thiruvambady": {
+    "assets": 71,
+    "a": 795,
+    "b": 2085,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "Ernakulam/Thrissur/Chalakudy": {
-    "assets": 100,
-    "a": 129,
-    "b": 3008,
+  "Alappuzha/Alappuzha/Thakazhi": {
+    "assets": 150,
+    "a": 875,
+    "b": 4463,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "Kottayam/Idukki/I Painavu": {
-    "assets": 70,
-    "a": 1743,
-    "b": 2226,
+  "Palakkad/Palakkad/Palakkad": {
+    "assets": 108,
+    "a": 1676,
+    "b": 3315,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "Thiruvananthapuram/Thiruvananthapuram/III Thiruvananthapuram": {
-    "assets": 73,
-    "a": 690,
-    "b": 2126,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Thiruvananthapuram/Kollam/Karunagappally": {
-    "assets": 21,
-    "a": 367,
-    "b": 643,
+  "Ernakulam/Ernakulam/North Paravur": {
+    "assets": 58,
+    "a": 852,
+    "b": 1732,
     "c": 0,
     "e": 0,
     "total": 0,
@@ -53,10 +44,28 @@
     "total": 0,
     "complete": 0
   },
-  "Ernakulam/Ernakulam/North Paravur": {
-    "assets": 58,
-    "a": 664,
-    "b": 1725,
+  "Alappuzha/Alappuzha/Mannar": {
+    "assets": 63,
+    "a": 844,
+    "b": 1927,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Palakkad/Manjeri/Tirur": {
+    "assets": 63,
+    "a": 1476,
+    "b": 1961,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kottayam/Kottayam/Kottayam": {
+    "assets": 181,
+    "a": 974,
+    "b": 5462,
     "c": 0,
     "e": 0,
     "total": 0,
@@ -64,161 +73,8 @@
   },
   "Palakkad/Manjeri/Manjeri": {
     "assets": 111,
-    "a": 549,
-    "b": 3358,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Thiruvananthapuram/Kollam/I Kollam": {
-    "assets": 15,
-    "a": 361,
-    "b": 466,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Palakkad/Palakkad/Palakkad": {
-    "assets": 108,
-    "a": 1634,
-    "b": 3314,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Alappuzha/Pathanamthitta/Thiruvalla": {
-    "assets": 100,
-    "a": 1026,
-    "b": 3011,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Thiruvananthapuram/Kollam/II Kollam": {
-    "assets": 12,
-    "a": 253,
-    "b": 310,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Alappuzha/Alappuzha/Harippad": {
-    "assets": 23,
-    "a": 546,
-    "b": 714,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kannur/Kannur/Kannur": {
-    "assets": 41,
-    "a": 1067,
-    "b": 1254,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Ernakulam/Ernakulam/Tripunithara": {
-    "assets": 29,
-    "a": 637,
-    "b": 863,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Ernakulam/Ernakulam/Muvattupuzha": {
-    "assets": 128,
-    "a": 465,
-    "b": 3818,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kottayam/Kottayam/Changanassery": {
-    "assets": 136,
-    "a": 147,
-    "b": 4085,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kannur/Kannur/I Payyannur": {
-    "assets": 39,
-    "a": 1053,
-    "b": 1209,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kannur/Kasaragod/Kasaragod": {
-    "assets": 50,
-    "a": 1305,
-    "b": 1552,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Ernakulam/Thrissur/Chavakad": {
-    "assets": 31,
-    "a": 838,
-    "b": 962,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Thiruvananthapuram/Kollam/Kottarakara": {
-    "assets": 105,
-    "a": 2676,
-    "b": 3178,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Alappuzha/Alappuzha/Mannar": {
-    "assets": 63,
-    "a": 802,
-    "b": 1924,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kannur/Kannur/Thalassery": {
-    "assets": 81,
-    "a": 1938,
-    "b": 2511,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Ernakulam/Ernakulam/Ernakulam": {
-    "assets": 41,
-    "a": 994,
-    "b": 1248,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kozhikode/Kozhikkodu/Kozhikkodu": {
-    "assets": 63,
-    "a": 975,
-    "b": 1921,
+    "a": 682,
+    "b": 3368,
     "c": 0,
     "e": 0,
     "total": 0,
@@ -233,64 +89,19 @@
     "total": 0,
     "complete": 0
   },
-  "Kozhikode/Kozhikkodu/Thiruvambady": {
-    "assets": 71,
-    "a": 784,
-    "b": 2085,
+  "Kottayam/Kottayam/Changanassery": {
+    "assets": 136,
+    "a": 147,
+    "b": 4085,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "Palakkad/Palakkad/Shornur": {
-    "assets": 47,
-    "a": 1495,
-    "b": 1497,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kozhikode/Wayanad/Padinjarethara": {
-    "assets": 82,
-    "a": 533,
-    "b": 2460,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Kottayam/Idukki/II Painavu": {
-    "assets": 99,
-    "a": 606,
-    "b": 2996,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Ernakulam/Ernakulam/Aluva": {
-    "assets": 61,
-    "a": 247,
-    "b": 1815,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Thiruvananthapuram/Thiruvananthapuram/II Thiruvananthapuram": {
-    "assets": 70,
-    "a": 395,
+  "Kozhikode/Kozhikkodu/Vatakara": {
+    "assets": 69,
+    "a": 1228,
     "b": 2117,
-    "c": 0,
-    "e": 0,
-    "total": 0,
-    "complete": 0
-  },
-  "Palakkad/Manjeri/Tirur": {
-    "assets": 63,
-    "a": 1435,
-    "b": 1960,
     "c": 0,
     "e": 0,
     "total": 0,
@@ -305,28 +116,154 @@
     "total": 0,
     "complete": 0
   },
-  "Kottayam/Kottayam/Kottayam": {
-    "assets": 181,
-    "a": 398,
-    "b": 5420,
+  "Alappuzha/Alappuzha/Alappuzha": {
+    "assets": 64,
+    "a": 469,
+    "b": 1513,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Alappuzha/Alappuzha/Harippad": {
+    "assets": 23,
+    "a": 546,
+    "b": 714,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Thiruvananthapuram/Kollam/II Kollam": {
+    "assets": 12,
+    "a": 253,
+    "b": 310,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kannur/Kasaragod/Kasaragod": {
+    "assets": 50,
+    "a": 1305,
+    "b": 1552,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Thiruvananthapuram/Kollam/Karunagappally": {
+    "assets": 21,
+    "a": 367,
+    "b": 643,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Ernakulam/Thrissur/Chalakudy": {
+    "assets": 100,
+    "a": 129,
+    "b": 3008,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Ernakulam/Ernakulam/Aluva": {
+    "assets": 61,
+    "a": 247,
+    "b": 1815,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Thiruvananthapuram/Thiruvananthapuram/III Thiruvananthapuram": {
+    "assets": 73,
+    "a": 690,
+    "b": 2126,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Ernakulam/Ernakulam/Tripunithara": {
+    "assets": 29,
+    "a": 638,
+    "b": 863,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Palakkad/Palakkad/Mannarkkad": {
+    "assets": 74,
+    "a": 2236,
+    "b": 2318,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
   "Thiruvananthapuram/Thiruvananthapuram/I Thiruvananthapuram": {
-    "assets": 67,
-    "a": 303,
-    "b": 2025,
+    "assets": 68,
+    "a": 650,
+    "b": 2090,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "Kozhikode/Kozhikkodu/Vatakara": {
-    "assets": 69,
-    "a": 1220,
-    "b": 2116,
+  "Thiruvananthapuram/Kollam/Kottarakara": {
+    "assets": 105,
+    "a": 2676,
+    "b": 3178,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kannur/Kannur/Kannur": {
+    "assets": 41,
+    "a": 1067,
+    "b": 1254,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kozhikode/Kozhikkodu/Kozhikkodu": {
+    "assets": 64,
+    "a": 1358,
+    "b": 1975,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Ernakulam/Thrissur/Chavakad": {
+    "assets": 31,
+    "a": 838,
+    "b": 962,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kannur/Kannur/Thalassery": {
+    "assets": 81,
+    "a": 1938,
+    "b": 2511,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Ernakulam/Ernakulam/Muvattupuzha": {
+    "assets": 128,
+    "a": 465,
+    "b": 3818,
     "c": 0,
     "e": 0,
     "total": 0,
@@ -341,23 +278,86 @@
     "total": 0,
     "complete": 0
   },
-  "Alappuzha/Alappuzha/Alappuzha": {
-    "assets": 64,
-    "a": 364,
-    "b": 1721,
+  "Palakkad/Palakkad/Shornur": {
+    "assets": 47,
+    "a": 1495,
+    "b": 1497,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "Alappuzha/Alappuzha/Thakazhi": {
-    "assets": 150,
-    "a": 870,
-    "b": 4463,
+  "Alappuzha/Pathanamthitta/Thiruvalla": {
+    "assets": 100,
+    "a": 1026,
+    "b": 3011,
     "c": 0,
     "e": 0,
     "total": 0,
     "complete": 0
   },
-  "_publicationId": "c951035e-f01d-4d13-995d-32d40e8b329f"
+  "Kottayam/Idukki/I Painavu": {
+    "assets": 70,
+    "a": 1997,
+    "b": 2243,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Thiruvananthapuram/Thiruvananthapuram/II Thiruvananthapuram": {
+    "assets": 70,
+    "a": 395,
+    "b": 2117,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kannur/Kannur/I Payyannur": {
+    "assets": 39,
+    "a": 1053,
+    "b": 1209,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kozhikode/Wayanad/Padinjarethara": {
+    "assets": 82,
+    "a": 533,
+    "b": 2460,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Ernakulam/Ernakulam/Ernakulam": {
+    "assets": 41,
+    "a": 994,
+    "b": 1248,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Kottayam/Idukki/II Painavu": {
+    "assets": 99,
+    "a": 606,
+    "b": 2996,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "Thiruvananthapuram/Kollam/I Kollam": {
+    "assets": 15,
+    "a": 361,
+    "b": 466,
+    "c": 0,
+    "e": 0,
+    "total": 0,
+    "complete": 0
+  },
+  "_publicationId": "af211538-568f-4c99-b282-75b1a3d05b0b"
 }
